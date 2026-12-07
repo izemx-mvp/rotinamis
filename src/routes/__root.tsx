@@ -20,7 +20,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LogoMark } from "@/components/site/brand";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { WhatsAppFloat } from "@/components/site/whatsapp-float";
+import { ChatWidget } from "@/components/site/chat-widget";
 import { SelectionDrawer } from "@/components/site/selection-drawer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { SelectionProvider } from "@/context/selection-context";
@@ -174,7 +174,7 @@ function RootComponent() {
             </PageTransition>
           </main>
           <SiteFooter />
-          <WhatsAppFloat hidden={menuOpen} />
+          <ChatWidget hidden={menuOpen} />
           <SelectionDrawer />
           <Toaster position="bottom-left" toastOptions={{ className: "rotin-toast" }} />
           <SmoothScroll />
