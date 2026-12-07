@@ -1,14 +1,7 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Rotin Amis
 User-agent: *
 Allow: /
+
+# The sitemap is generated at /sitemap.xml (routes, collections, products, projects).
+# Once the public domain is known, add its absolute URL, e.g.:
+# Sitemap: https://www.example.ma/sitemap.xml

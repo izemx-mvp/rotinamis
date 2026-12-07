@@ -10,33 +10,168 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtelierRouteImport } from './routes/atelier'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SurMesureRouteImport } from './routes/sur-mesure'
+import { Route as CollectionsIndexRouteImport } from './routes/collections/index'
+import { Route as RealisationsIndexRouteImport } from './routes/realisations/index'
+import { Route as RealisationsSlugRouteImport } from './routes/realisations/$slug'
+import { Route as CollectionsCategoryIndexRouteImport } from './routes/collections/$category/index'
+import { Route as CollectionsCategorySlugRouteImport } from './routes/collections/$category/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtelierRoute = AtelierRouteImport.update({
+  id: '/atelier',
+  path: '/atelier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurMesureRoute = SurMesureRouteImport.update({
+  id: '/sur-mesure',
+  path: '/sur-mesure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
+  id: '/collections/',
+  path: '/collections/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealisationsIndexRoute = RealisationsIndexRouteImport.update({
+  id: '/realisations/',
+  path: '/realisations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealisationsSlugRoute = RealisationsSlugRouteImport.update({
+  id: '/realisations/$slug',
+  path: '/realisations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsCategoryIndexRoute =
+  CollectionsCategoryIndexRouteImport.update({
+    id: '/collections/$category/',
+    path: '/collections/$category/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CollectionsCategorySlugRoute = CollectionsCategorySlugRouteImport.update({
+  id: '/collections/$category/$slug',
+  path: '/collections/$category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atelier': typeof AtelierRoute
+  '/contact': typeof ContactRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sur-mesure': typeof SurMesureRoute
+  '/realisations/$slug': typeof RealisationsSlugRoute
+  '/collections/': typeof CollectionsIndexRoute
+  '/realisations/': typeof RealisationsIndexRoute
+  '/collections/$category/$slug': typeof CollectionsCategorySlugRoute
+  '/collections/$category/': typeof CollectionsCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atelier': typeof AtelierRoute
+  '/contact': typeof ContactRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sur-mesure': typeof SurMesureRoute
+  '/realisations/$slug': typeof RealisationsSlugRoute
+  '/collections': typeof CollectionsIndexRoute
+  '/realisations': typeof RealisationsIndexRoute
+  '/collections/$category/$slug': typeof CollectionsCategorySlugRoute
+  '/collections/$category': typeof CollectionsCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atelier': typeof AtelierRoute
+  '/contact': typeof ContactRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sur-mesure': typeof SurMesureRoute
+  '/realisations/$slug': typeof RealisationsSlugRoute
+  '/collections/': typeof CollectionsIndexRoute
+  '/realisations/': typeof RealisationsIndexRoute
+  '/collections/$category/$slug': typeof CollectionsCategorySlugRoute
+  '/collections/$category/': typeof CollectionsCategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/atelier'
+    | '/contact'
+    | '/mentions-legales'
+    | '/sitemap.xml'
+    | '/sur-mesure'
+    | '/realisations/$slug'
+    | '/collections/'
+    | '/realisations/'
+    | '/collections/$category/$slug'
+    | '/collections/$category/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/atelier'
+    | '/contact'
+    | '/mentions-legales'
+    | '/sitemap.xml'
+    | '/sur-mesure'
+    | '/realisations/$slug'
+    | '/collections'
+    | '/realisations'
+    | '/collections/$category/$slug'
+    | '/collections/$category'
+  id:
+    | '__root__'
+    | '/'
+    | '/atelier'
+    | '/contact'
+    | '/mentions-legales'
+    | '/sitemap.xml'
+    | '/sur-mesure'
+    | '/realisations/$slug'
+    | '/collections/'
+    | '/realisations/'
+    | '/collections/$category/$slug'
+    | '/collections/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtelierRoute: typeof AtelierRoute
+  ContactRoute: typeof ContactRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SurMesureRoute: typeof SurMesureRoute
+  RealisationsSlugRoute: typeof RealisationsSlugRoute
+  CollectionsIndexRoute: typeof CollectionsIndexRoute
+  RealisationsIndexRoute: typeof RealisationsIndexRoute
+  CollectionsCategorySlugRoute: typeof CollectionsCategorySlugRoute
+  CollectionsCategoryIndexRoute: typeof CollectionsCategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +183,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atelier': {
+      id: '/atelier'
+      path: '/atelier'
+      fullPath: '/atelier'
+      preLoaderRoute: typeof AtelierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sur-mesure': {
+      id: '/sur-mesure'
+      path: '/sur-mesure'
+      fullPath: '/sur-mesure'
+      preLoaderRoute: typeof SurMesureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/': {
+      id: '/collections/'
+      path: '/collections'
+      fullPath: '/collections/'
+      preLoaderRoute: typeof CollectionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/realisations/': {
+      id: '/realisations/'
+      path: '/realisations'
+      fullPath: '/realisations/'
+      preLoaderRoute: typeof RealisationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/realisations/$slug': {
+      id: '/realisations/$slug'
+      path: '/realisations/$slug'
+      fullPath: '/realisations/$slug'
+      preLoaderRoute: typeof RealisationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/$category/': {
+      id: '/collections/$category/'
+      path: '/collections/$category'
+      fullPath: '/collections/$category/'
+      preLoaderRoute: typeof CollectionsCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/$category/$slug': {
+      id: '/collections/$category/$slug'
+      path: '/collections/$category/$slug'
+      fullPath: '/collections/$category/$slug'
+      preLoaderRoute: typeof CollectionsCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtelierRoute: AtelierRoute,
+  ContactRoute: ContactRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SurMesureRoute: SurMesureRoute,
+  RealisationsSlugRoute: RealisationsSlugRoute,
+  CollectionsIndexRoute: CollectionsIndexRoute,
+  RealisationsIndexRoute: RealisationsIndexRoute,
+  CollectionsCategorySlugRoute: CollectionsCategorySlugRoute,
+  CollectionsCategoryIndexRoute: CollectionsCategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

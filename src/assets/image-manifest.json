@@ -1,0 +1,242 @@
+{
+  "hero-atelier.webp": {
+    "width": 1536,
+    "height": 960
+  },
+  "hero-nuit.webp": {
+    "width": 1600,
+    "height": 995
+  },
+  "materials/cannage.webp": {
+    "width": 1001,
+    "height": 1001
+  },
+  "materials/osier.webp": {
+    "width": 1001,
+    "height": 1001
+  },
+  "materials/raphia.webp": {
+    "width": 1001,
+    "height": 1001
+  },
+  "materials/rotin.webp": {
+    "width": 1001,
+    "height": 1001
+  },
+  "product-chair.webp": {
+    "width": 1472,
+    "height": 1104
+  },
+  "product-decor.webp": {
+    "width": 1472,
+    "height": 1104
+  },
+  "product-lamp.webp": {
+    "width": 1472,
+    "height": 1104
+  },
+  "product-mirror.webp": {
+    "width": 1472,
+    "height": 1104
+  },
+  "products/abat-jour-cannage.webp": {
+    "width": 1180,
+    "height": 874
+  },
+  "products/banc-tresse.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/chaise-tressee.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/console-en-rotin.webp": {
+    "width": 1180,
+    "height": 874
+  },
+  "products/corbeille-a-anses.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/corbeille-ronde.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/disque-de-raphia.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/eventail-mural.webp": {
+    "width": 1180,
+    "height": 874
+  },
+  "products/fauteuil-cannage.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/fauteuil-cocon.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/fauteuil-lisiere.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/lampadaire-canopee.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/lampadaire-fuseau.webp": {
+    "width": 1180,
+    "height": 874
+  },
+  "products/lampe-a-poser-tressee.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-ajoure-noir.webp": {
+    "width": 1179,
+    "height": 873
+  },
+  "products/miroir-anneau-raphia-2.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-anneau-raphia-3.webp": {
+    "width": 1180,
+    "height": 874
+  },
+  "products/miroir-anneau-raphia.webp": {
+    "width": 1179,
+    "height": 873
+  },
+  "products/miroir-arche.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-cannage.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-double-tressage.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-ligne-douce.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-rosace.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/miroir-soleil.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/panier-de-recolte.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/panier-haut.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/panier-mural.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/rosace-de-raphia.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/set-de-paniers-tresses.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/soleil-en-fibres.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/suspension-cloche.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/suspension-dome.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/suspension-geante-raphia.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/suspension-nacre-2.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/suspension-nacre.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/suspension-panier.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/table-d-appoint-ronde.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/tabouret-cannage.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "products/tabouret-de-comptoir.webp": {
+    "width": 1180,
+    "height": 874
+  },
+  "products/tressage-mural-ligne.webp": {
+    "width": 1179,
+    "height": 874
+  },
+  "projects/cafe-terrasse.webp": {
+    "width": 1245,
+    "height": 829
+  },
+  "projects/cuisine-riad-tabourets-2.webp": {
+    "width": 1244,
+    "height": 829
+  },
+  "projects/cuisine-riad-tabourets.webp": {
+    "width": 1244,
+    "height": 829
+  },
+  "projects/restaurant-bar-suspensions-2.webp": {
+    "width": 1245,
+    "height": 829
+  },
+  "projects/restaurant-bar-suspensions.webp": {
+    "width": 1245,
+    "height": 829
+  },
+  "projects/showroom-boutique.webp": {
+    "width": 1245,
+    "height": 829
+  },
+  "projects/stand-salon-professionnel.webp": {
+    "width": 1244,
+    "height": 829
+  },
+  "projects/villa-salon.webp": {
+    "width": 1245,
+    "height": 829
+  },
+  "client/a-atelier-equipe.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "client/b-salon-stand.webp": {
+    "width": 720,
+    "height": 804
+  }
+}

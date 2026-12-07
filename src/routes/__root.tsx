@@ -4,34 +4,53 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Toaster } from "sonner";
 
+import favicon48 from "../assets/brand/favicon-48.png";
+import favicon180 from "../assets/brand/favicon-180.png";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LogoMark } from "@/components/site/brand";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import { ChatWidget } from "@/components/site/chat-widget";
+import { SelectionDrawer } from "@/components/site/selection-drawer";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { SelectionProvider } from "@/context/selection-context";
+
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <section className="not-found section-dark">
+      <div>
+        <LogoMark className="not-found-mark" />
+        <p className="not-found-code">404</p>
+        <h1>
+          Cette pièce n'existe pas <em>(encore)</em>
+        </h1>
+        <p className="lead mx-auto mt-5">
+          La page que vous cherchez a peut-être changé d'adresse. Nos collections, elles, vous
+          attendent.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link to="/collections" className="btn btn-gold">
+            Voir les collections
+          </Link>
+          <Link to="/" className="btn btn-ghost">
+            Retour à l'accueil
           </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -43,59 +62,62 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+    <section className="not-found section-dark">
+      <div>
+        <LogoMark className="not-found-mark" />
+        <h1>
+          Cette page n'a pas pu <em>se charger</em>
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="lead mx-auto mt-5">
+          Un incident est survenu de notre côté. Vous pouvez réessayer, ou revenir à l'accueil.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
+            className="btn btn-gold"
             onClick={() => {
-              router.invalidate();
+              void router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Réessayer
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
+          <a href="/" className="btn btn-ghost">
+            Retour à l'accueil
           </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route, / included, sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#1F1B4D" },
+      { title: "Rotin Amis · Atelier de rotin, raphia et cannage à Salé" },
+      {
+        name: "description",
+        content:
+          "Miroirs, luminaires, mobilier et vannerie en rotin, raphia et cannage, faits main dans notre atelier de Sidi Bouknadel, à Salé. Devis sur WhatsApp.",
+      },
+      { name: "author", content: "Rotin Amis" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "fr_MA" },
+      { property: "og:site_name", content: "Rotin Amis" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: FONTS_URL },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: favicon48, type: "image/png", sizes: "48x48" },
+      { rel: "apple-touch-icon", href: favicon180, sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>
@@ -118,13 +140,46 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Short fade between pages; the very first render is not animated (keeps LCP immediate). */
+function PageTransition({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const initialPath = useRef(pathname);
+  const navigated = useRef(false);
+  // Becomes true on the first client-side navigation, never before (no fade on first paint).
+  if (pathname !== initialPath.current) navigated.current = true;
+  return (
+    <div key={pathname} className={navigated.current ? "page-fade" : undefined}>
+      {children}
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const onMenuOpenChange = useCallback((open: boolean) => setMenuOpen(open), []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MotionConfig reducedMotion="user">
+        <SelectionProvider>
+          <a href="#contenu" className="skip-link">
+            Aller au contenu
+          </a>
+          <SiteHeader menuOpen={menuOpen} onMenuOpenChange={onMenuOpenChange} />
+          <main id="contenu">
+            <PageTransition>
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+            </PageTransition>
+          </main>
+          <SiteFooter />
+          <ChatWidget hidden={menuOpen} />
+          <SelectionDrawer />
+          <Toaster position="bottom-left" toastOptions={{ className: "rotin-toast" }} />
+          <SmoothScroll />
+        </SelectionProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }
