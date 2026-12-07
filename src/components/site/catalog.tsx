@@ -5,11 +5,11 @@ import { categories, colors, materials } from "@/config/site";
 import type { Product } from "@/data/products";
 
 export type CatalogFilters = {
-  q?: string;
-  subcategory?: string;
-  material?: string;
-  color?: string;
-  sort?: "featured" | "name";
+  q?: string | undefined;
+  subcategory?: string | undefined;
+  material?: string | undefined;
+  color?: string | undefined;
+  sort?: "featured" | "name" | undefined;
 };
 
 export function filterProducts(items: Product[], filters: CatalogFilters) {
