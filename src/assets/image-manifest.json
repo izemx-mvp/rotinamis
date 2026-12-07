@@ -238,5 +238,13 @@
   "client/b-salon-stand.webp": {
     "width": 720,
     "height": 804
+  },
+  "hero-poster.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "hero-poster-mobile.webp": {
+    "width": 780,
+    "height": 1688
   }
 }

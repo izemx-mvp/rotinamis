@@ -3688,3 +3688,25 @@ a.contact-card:hover {
 .home-hero[data-3d="ready"] .home-hero-photo {
   opacity: 0;
 }
+
+/* Hero poster (still of the 3D scene) sits above the scrim, exactly like the live canvas,
+   so the cross-fade from poster to 3D is seamless. */
+.home-hero-photo {
+  z-index: -1;
+  display: block;
+}
+
+.home-hero-photo img {
+  object-position: center center;
+}
+
+@media (max-width: 767px) {
+  .home-hero-photo img {
+    object-position: center top;
+  }
+}
+
+.home-hero[data-3d="ready"] .home-hero-photo {
+  opacity: 0;
+  transition-delay: 0.3s;
+}

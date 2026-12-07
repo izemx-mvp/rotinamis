@@ -29,6 +29,8 @@ import { categories, site } from "@/config/site";
 import { getFeaturedProducts, products } from "@/data/products";
 import { projects } from "@/data/projects";
 import { materialStories, processSteps as steps } from "@/data/content";
+import heroPoster from "@/assets/hero-poster.webp";
+import heroPosterMobile from "@/assets/hero-poster-mobile.webp";
 import { getClientImages, getMaterialImage, heroImage } from "@/lib/images";
 import { jsonLdScript, localBusinessJsonLd, pageHead } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -60,14 +62,17 @@ function HomeHero() {
   const [ready, setReady] = useState(false);
   return (
     <section ref={heroRef} className="home-hero section-dark" data-3d={ready ? "ready" : undefined}>
-      <div className="home-hero-photo">
+      {/* Poster = a still frame of the 3D scene: shown instantly (LCP), then cross-fades into
+          the live lamp. It stays as the hero image where 3D is off (reduced motion, low-end). */}
+      <picture className="home-hero-photo">
+        <source media="(max-width: 767px)" srcSet={heroPosterMobile} />
         <SmartImage
-          src={heroImage}
-          alt="Suspension en rotin tressé allumée, projetant ses ombres sur un mur bleu nuit"
+          src={heroPoster}
+          alt="Suspension en rotin tressé allumée, projetant l'ombre de son tressage sur un mur bleu nuit"
           priority
           sizes="100vw"
         />
-      </div>
+      </picture>
       <div className="home-hero-scrim" aria-hidden="true" />
       <HeroLamp3D heroRef={heroRef} onReady={() => setReady(true)} />
       <div className="container-site relative">
